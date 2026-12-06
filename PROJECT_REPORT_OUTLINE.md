@@ -6,7 +6,7 @@ Use this structured outline to assemble your final Microsoft Word report (`.docx
 - **Course:** MSCS 533 — Software Engineering
 - **Project Title:** Multiplatform Location Tracker App with .NET MAUI
 - **Student Name & Date**
-- **GitHub Repository URL:** `<Insert your GitHub repository URL after pushing>`
+- **GitHub Repository URL:** `https://github.com/prem14381/LocationTracker-MSCS533`
 
 ## 2. Executive Summary & Project Objectives
 - Objective: Build a multiplatform mobile app in C# / .NET MAUI (`net11.0-android`, `net11.0-ios`) that tracks foreground GPS coordinates, persists them in local SQLite (`locationtracker.db3`), and visualizes activity intensity as a density-based geographical heat map on native maps.
