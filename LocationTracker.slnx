@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="LocationTracker.csproj" />
+  <Project Path="tests\LocationTracker.Tests\LocationTracker.Tests.csproj" />
+</Solution>

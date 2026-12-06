@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.13.0" />
+    <PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.0.2">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!-- Link platform-independent production source files directly without duplicating logic -->
+  <ItemGroup>
+    <Compile Include="..\..\Models\LocationRecord.cs" Link="Production\Models\LocationRecord.cs" />
+    <Compile Include="..\..\Models\HeatMapDensityLevel.cs" Link="Production\Models\HeatMapDensityLevel.cs" />
+    <Compile Include="..\..\Models\HeatMapCell.cs" Link="Production\Models\HeatMapCell.cs" />
+    <Compile Include="..\..\Services\DatabaseOperationException.cs" Link="Production\Services\DatabaseOperationException.cs" />
+    <Compile Include="..\..\Services\IDatabaseService.cs" Link="Production\Services\IDatabaseService.cs" />
+    <Compile Include="..\..\Services\DatabaseService.cs" Link="Production\Services\DatabaseService.cs" />
+    <Compile Include="..\..\Services\IHeatMapService.cs" Link="Production\Services\IHeatMapService.cs" />
+    <Compile Include="..\..\Services\HeatMapService.cs" Link="Production\Services\HeatMapService.cs" />
+  </ItemGroup>
+
+</Project>

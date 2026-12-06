@@ -1,0 +1,174 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:LocationTracker.ViewModels"
+             x:Class="LocationTracker.Views.MainView"
+             x:DataType="viewmodels:MainViewModel"
+             Title="{Binding PageTitle}">
+
+    <Grid>
+        <!-- Full-screen native map container populated conditionally for supported platforms -->
+        <ContentView x:Name="MapHost"
+                     HorizontalOptions="Fill"
+                     VerticalOptions="Fill" />
+
+        <!-- Top warning banner for denied permissions, disabled GPS, API key placeholder, or platform notes -->
+        <Border IsVisible="{Binding HasWarning}"
+                VerticalOptions="Start"
+                HorizontalOptions="Fill"
+                Margin="12,12,68,0"
+                Padding="12,8"
+                BackgroundColor="#FFF8E1"
+                Stroke="#FFA000"
+                StrokeThickness="1">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10" />
+            </Border.StrokeShape>
+            <Label Text="{Binding WarningMessage}"
+                   TextColor="#6D4C00"
+                   FontSize="12"
+                   LineBreakMode="WordWrap" />
+        </Border>
+
+        <!-- Compact bottom status & control panel keeping the map predominant -->
+        <Border VerticalOptions="End"
+                HorizontalOptions="Fill"
+                Margin="12,0,12,12"
+                Padding="12,10"
+                BackgroundColor="#F5FFFFFF"
+                Stroke="#D8D4E8"
+                StrokeThickness="1">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="14" />
+            </Border.StrokeShape>
+            <Border.Shadow>
+                <Shadow Brush="#40000000"
+                        Offset="0,3"
+                        Radius="10"
+                        Opacity="0.35" />
+            </Border.Shadow>
+
+            <VerticalStackLayout Spacing="8">
+                <!-- Status & Heat Map Legend Row -->
+                <Grid ColumnDefinitions="Auto,*,Auto"
+                      ColumnSpacing="6"
+                      VerticalOptions="Center">
+                    <BoxView Grid.Column="0"
+                             WidthRequest="10"
+                             HeightRequest="10"
+                             CornerRadius="5"
+                             VerticalOptions="Center">
+                        <BoxView.Triggers>
+                            <DataTrigger TargetType="BoxView"
+                                         Binding="{Binding IsTracking}"
+                                         Value="True">
+                                <Setter Property="Color" Value="#2E7D32" />
+                            </DataTrigger>
+                            <DataTrigger TargetType="BoxView"
+                                         Binding="{Binding IsTracking}"
+                                         Value="False">
+                                <Setter Property="Color" Value="#757575" />
+                            </DataTrigger>
+                        </BoxView.Triggers>
+                    </BoxView>
+
+                    <Label Grid.Column="1"
+                           Text="{Binding StatusMessage}"
+                           TextColor="#1F1F1F"
+                           FontSize="12"
+                           FontAttributes="Bold"
+                           LineBreakMode="TailTruncation"
+                           VerticalOptions="Center" />
+
+                    <HorizontalStackLayout Grid.Column="2"
+                                           Spacing="6"
+                                           VerticalOptions="Center">
+                        <Label Text="● Low"
+                               TextColor="#1E88E5"
+                               FontSize="10"
+                               FontAttributes="Bold" />
+                        <Label Text="● Med"
+                               TextColor="#FB8C00"
+                               FontSize="10"
+                               FontAttributes="Bold" />
+                        <Label Text="● High"
+                               TextColor="#E53935"
+                               FontSize="10"
+                               FontAttributes="Bold" />
+                    </HorizontalStackLayout>
+                </Grid>
+
+                <!-- Coordinates & Sample Count Row -->
+                <Grid ColumnDefinitions="*,Auto"
+                      ColumnSpacing="8">
+                    <Label Grid.Column="0"
+                           Text="{Binding CoordinatesSummary}"
+                           TextColor="#555555"
+                           FontSize="11"
+                           LineBreakMode="TailTruncation"
+                           VerticalOptions="Center" />
+
+                    <Border Grid.Column="1"
+                            Padding="8,2"
+                            BackgroundColor="#EDE7F6"
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <Label Text="{Binding RecordedCountLabel}"
+                               TextColor="#512BD4"
+                               FontSize="11"
+                               FontAttributes="Bold" />
+                    </Border>
+                </Grid>
+
+                <!-- Compact Action Buttons -->
+                <Grid ColumnDefinitions="*,*,*,*"
+                      ColumnSpacing="6">
+                    <Button Grid.Column="0"
+                            Text="Start"
+                            Command="{Binding StartTrackingCommand}"
+                            BackgroundColor="#512BD4"
+                            TextColor="White"
+                            FontSize="12"
+                            Padding="6,0"
+                            HeightRequest="38"
+                            MinimumHeightRequest="38"
+                            CornerRadius="8" />
+
+                    <Button Grid.Column="1"
+                            Text="Stop"
+                            Command="{Binding StopTrackingCommand}"
+                            BackgroundColor="#D32F2F"
+                            TextColor="White"
+                            FontSize="12"
+                            Padding="6,0"
+                            HeightRequest="38"
+                            MinimumHeightRequest="38"
+                            CornerRadius="8" />
+
+                    <Button Grid.Column="2"
+                            Text="Current"
+                            Command="{Binding CurrentLocationCommand}"
+                            BackgroundColor="#1976D2"
+                            TextColor="White"
+                            FontSize="12"
+                            Padding="6,0"
+                            HeightRequest="38"
+                            MinimumHeightRequest="38"
+                            CornerRadius="8" />
+
+                    <Button Grid.Column="3"
+                            Text="Clear"
+                            Command="{Binding ClearHistoryCommand}"
+                            BackgroundColor="#546E7A"
+                            TextColor="White"
+                            FontSize="12"
+                            Padding="6,0"
+                            HeightRequest="38"
+                            MinimumHeightRequest="38"
+                            CornerRadius="8" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>
