@@ -61,9 +61,17 @@ public partial class MainView : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        await _viewModel.InitializeAsync();
-        SyncUserLocationIndicator();
-        SyncHeatMapCircles(forceRebuild: false);
+
+        try
+        {
+            await _viewModel.InitializeAsync();
+            SyncUserLocationIndicator();
+            SyncHeatMapCircles(forceRebuild: false);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"MainView initialization error: {ex.Message}");
+        }
     }
 
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)

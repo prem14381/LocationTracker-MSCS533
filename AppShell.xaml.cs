@@ -1,10 +1,15 @@
-namespace LocationTracker
+namespace LocationTracker;
+
+/// <summary>
+/// Defines the root Shell navigation container and primary <see cref="Views.MainView"/> route.
+/// </summary>
+public partial class AppShell : Shell
 {
-    public partial class AppShell : Shell
+    /// <summary>
+    /// Initializes a new instance of the <see cref="AppShell"/> class.
+    /// </summary>
+    public AppShell()
     {
-        public AppShell()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
     }
 }

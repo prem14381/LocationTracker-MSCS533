@@ -197,12 +197,13 @@ dotnet build .\LocationTracker.csproj -f net11.0-windows10.0.19041.0
 
 ## Verification Screenshots (Simulated US GPS Testing)
 
-To demonstrate the application at a US street address (**3227 Bishop Street, Unit 2, Cincinnati, Ohio, ZIP 45220** — `39.138269, -84.514895`), the four portrait screenshots in `screenshots/` were captured on a physical **Samsung Galaxy A55 (`SM-A556E`)** using Android's Mock Location Developer Option (**Fake GPS**). See `TESTING.md` for full test details.
+To demonstrate the application at a US street address (**3227 Bishop Street, Unit 2, Cincinnati, Ohio, ZIP 45220** — `39.138269, -84.514895`) and across nearby University of Cincinnati / Corryville streets, the five portrait screenshots in `screenshots/` were captured on a physical **Samsung Galaxy A55 (`SM-A556E`)** using Android's Mock Location Developer Option (**Fake GPS**). See `TESTING.md` for full test details.
 
 - `screenshots/cincinnati_01_zero_samples.png` — Application ready with `0 samples`
 - `screenshots/cincinnati_02_one_sample_blue.png` — Saved fix (`1 sample`) with **Blue** low-density circle
 - `screenshots/cincinnati_03_five_samples_red_stopped.png` — Tracking stopped (`5 samples`) with **Red** high-density circle
 - `screenshots/cincinnati_04_restored_five_samples.png` — Restored `5 samples` from SQLite after restart
+- `screenshots/cincinnati_05_multi_point_heatmap.png` — Distributed multi-point heat map (`26 samples`) showing **Red**, **Orange**, and **multiple Blue** circles across Cincinnati streets
 
 ---
 

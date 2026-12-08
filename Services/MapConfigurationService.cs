@@ -46,8 +46,9 @@ public sealed class MapConfigurationService : IMapConfigurationService
                 return "Google Maps API key placeholder detected. Add your key in LocalSecrets.props to display Android map tiles.";
             }
         }
-        catch
+        catch (Exception ex)
         {
+            System.Diagnostics.Debug.WriteLine($"Failed to inspect Android Google Maps metadata: {ex.Message}");
             return "Unable to verify Google Maps API key configuration in AndroidManifest.xml.";
         }
 

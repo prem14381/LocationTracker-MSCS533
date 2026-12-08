@@ -34,7 +34,7 @@ dotnet test .\tests\LocationTracker.Tests\LocationTracker.Tests.csproj --verbosi
 | 8 | **SQLite Insertion** | Each captured GPS fix increments `RecordedCountLabel` and persists to `locationtracker.db3` | **Verified (`locationtracker.db3`, `16 KB`, `cincinnati_02` / `cincinnati_03`)** |
 | 9 | **Persistence Across Restart** | Force-closing and relaunching restores saved count and heat map circles | **Verified (`cincinnati_04_restored_five_samples.png`: `Restored 5 samples from local history.`)** |
 | 10 | **Heat Map Generation & Refresh** | Blue/Orange/Red circles appear and update incrementally without recreating map | **Verified on Samsung A55 (`cincinnati_02_one_sample_blue.png`, `cincinnati_03_five_samples_red_stopped.png`)** |
-| 11 | **Multiple Density Levels** | Moving across sparse and stationary/repeated zones renders Blue, Orange, and Red clusters | **Low (Blue) & High (Red) verified on Samsung A55; 3-tier unit tests pass (`25/25`)** |
+| 11 | **Multiple Density Levels** | Moving across sparse and stationary/repeated zones renders Blue, Orange, and Red clusters | **Verified live on Samsung A55 (`cincinnati_05_multi_point_heatmap.png`: Red, Orange, and 5 Blue circles across 26 samples); 3-tier unit tests pass (`25/25`)** |
 | 12 | **Empty History** | Fresh launch or cleared storage shows `0 samples`, `No location recorded yet`, and `Clear` disabled | **Verified on Samsung A55 (`cincinnati_01_zero_samples.png`)** |
 | 13 | **Clear History** | Tapping `Clear` prompts confirmation; Cancel keeps data, Delete clears SQLite & map circles | **Verified confirmation dialog (`Cancel` & `Delete`) on Samsung A55** |
 | 14 | **Missing Google Maps API Key Warning** | Placeholder key shows non-blocking configuration warning banner | **Verified on Samsung A55 prior to adding `LocalSecrets.props`** |
@@ -57,6 +57,7 @@ dotnet test .\tests\LocationTracker.Tests\LocationTracker.Tests.csproj --verbosi
 | 2 | `screenshots/cincinnati_02_one_sample_blue.png` | Tapped `Current`; saved 1 sample to SQLite (`Saved fix (39.13827, -84.51489)`, **`1 sample`**) and rendered a semi-transparent **Blue** low-density circle. |
 | 3 | `screenshots/cincinnati_03_five_samples_red_stopped.png` | Tapped `Start` (5s sampling) then `Stop`; displayed `Tracking stopped. 5 samples saved.`, **`5 samples`**, and updated the circle to **Red** high-density. |
 | 4 | `screenshots/cincinnati_04_restored_five_samples.png` | Force-stopped (`am force-stop`) and relaunched app; displayed `Restored 5 samples from local history.`, **`5 samples`**, and restored the **Red** heat map circle from SQLite. |
+| 5 | `screenshots/cincinnati_05_multi_point_heatmap.png` | Moved Fake GPS across nearby Corryville / University of Cincinnati / Bishop St locations (`26 samples`); displayed **1 Red**, **1 Orange**, and **5 Blue** heat map circles simultaneously. |
 
 ---
 
@@ -91,4 +92,4 @@ dotnet test .\tests\LocationTracker.Tests\LocationTracker.Tests.csproj --verbosi
 - [x] Add restricted Google Maps Android API key in `LocalSecrets.props`
 - [x] Deploy to physical Android device (`RZCY8277SME`), verify live Google Maps + heat map circles, and capture genuine screenshots
 - [x] Initialize local Git repository and push to GitHub (`https://github.com/prem14381/LocationTracker-MSCS533`)
-- [ ] Export Word report using `PROJECT_REPORT_OUTLINE.md`, screenshots, and GitHub URL
+- [x] Export Word report (`LocationTracker_MSCS533_Report.docx`) with genuine Cincinnati screenshots and GitHub URL

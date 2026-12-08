@@ -2,6 +2,9 @@
 
 namespace LocationTracker;
 
+/// <summary>
+/// Root MAUI application managing the main window lifecycle and safe background tracking shutdown.
+/// </summary>
 public partial class App : Application
 {
     private readonly ILocationTrackingService _locationTrackingService;
@@ -34,9 +37,10 @@ public partial class App : Application
         {
             await _locationTrackingService.StopTrackingAsync();
         }
-        catch
+        catch (Exception ex)
         {
             // Ensure lifecycle shutdown does not crash the host process.
+            System.Diagnostics.Debug.WriteLine($"Error stopping tracking on background transition: {ex.Message}");
         }
     }
 
