@@ -30,19 +30,37 @@ dotnet test .\tests\LocationTracker.Tests\LocationTracker.Tests.csproj --verbosi
 | 4 | **Location Permission Granted** | Prompt accepted; foreground `LocationWhenInUse` enabled (`±18–43 m` fixes) | **Verified on Samsung A55 (`RZCY8277SME`)** |
 | 5 | **Location Permission Denied** | Displays non-crashing warning banner; tracking remains stopped | Pending user toggle in Settings |
 | 6 | **GPS Disabled** | Disabling device Location surfaces `GPS / Location services are disabled` warning | Pending user Quick Settings toggle |
-| 7 | **Start & Stop Tracking** | `Start` disables Start button, enables Stop, samples every 5s without duplicate loops; `Stop` halts timer | **Verified on Samsung A55 (`02_tracking_active.png`, `06_tracking_stopped.png`)** |
-| 8 | **SQLite Insertion** | Each captured GPS fix increments `RecordedCountLabel` and persists to `locationtracker.db3` | **Verified (`locationtracker.db3`, `16 KB`, up to 81 samples)** |
-| 9 | **Persistence Across Restart** | Force-closing and relaunching restores saved count and heat map circles | **Verified (`Restored 78 samples from local history.`)** |
-| 10 | **Heat Map Generation & Refresh** | Blue/Orange/Red circles appear and update incrementally without recreating map | **Verified on Samsung A55 (`09_heatmap_low_blue.png`, `10_heatmap_high_red.png`)** |
-| 11 | **Multiple Density Levels** | Moving across sparse and stationary/repeated zones renders Blue, Orange, and Red clusters | **Low (Blue) & High (Red) verified live on Samsung A55; 3-tier unit tests pass (`25/25`)** |
-| 12 | **Empty History** | Fresh launch or cleared storage shows `0 samples`, `No location recorded yet`, and `Clear` disabled | **Verified on Samsung A55 (`07_empty_history.png`)** |
-| 13 | **Clear History** | Tapping `Clear` prompts confirmation; Cancel keeps data, Delete clears SQLite & map circles | **Verified confirmation dialog, `Cancel` (`05_clear_confirmation.png`), and `Delete` (`07_empty_history.png`)** |
-| 14 | **Missing Google Maps API Key Warning** | Placeholder key shows non-blocking configuration warning banner | **Verified on Samsung A55 (`01_restored_history.png`)** |
+| 7 | **Start & Stop Tracking** | `Start` disables Start button, enables Stop, samples every 5s without duplicate loops; `Stop` halts timer | **Verified on Samsung A55 (`cincinnati_03_five_samples_red_stopped.png`)** |
+| 8 | **SQLite Insertion** | Each captured GPS fix increments `RecordedCountLabel` and persists to `locationtracker.db3` | **Verified (`locationtracker.db3`, `16 KB`, `cincinnati_02` / `cincinnati_03`)** |
+| 9 | **Persistence Across Restart** | Force-closing and relaunching restores saved count and heat map circles | **Verified (`cincinnati_04_restored_five_samples.png`: `Restored 5 samples from local history.`)** |
+| 10 | **Heat Map Generation & Refresh** | Blue/Orange/Red circles appear and update incrementally without recreating map | **Verified on Samsung A55 (`cincinnati_02_one_sample_blue.png`, `cincinnati_03_five_samples_red_stopped.png`)** |
+| 11 | **Multiple Density Levels** | Moving across sparse and stationary/repeated zones renders Blue, Orange, and Red clusters | **Low (Blue) & High (Red) verified on Samsung A55; 3-tier unit tests pass (`25/25`)** |
+| 12 | **Empty History** | Fresh launch or cleared storage shows `0 samples`, `No location recorded yet`, and `Clear` disabled | **Verified on Samsung A55 (`cincinnati_01_zero_samples.png`)** |
+| 13 | **Clear History** | Tapping `Clear` prompts confirmation; Cancel keeps data, Delete clears SQLite & map circles | **Verified confirmation dialog (`Cancel` & `Delete`) on Samsung A55** |
+| 14 | **Missing Google Maps API Key Warning** | Placeholder key shows non-blocking configuration warning banner | **Verified on Samsung A55 prior to adding `LocalSecrets.props`** |
 | 15 | **Background Lifecycle Transition** | Pressing Home (`Window.Stopped`) pauses active tracking safely | **Verified on Samsung A55 (`Tracking paused • 30 samples saved.`)** |
 
 ---
 
-## 3. Capturing Genuine Application Screenshots (Physical Android Device)
+## 3. Simulated US GPS Location Testing (Cincinnati, OH)
+
+> **Testing Disclosure:** The Cincinnati, Ohio test run below used **simulated GPS coordinates** via Android's Mock Location Developer Option (**Fake GPS**) on the connected **Samsung Galaxy A55 (`SM-A556E`, `RZCY8277SME`)** to verify application behavior at a US address while physically testing in India. No source code or heat map logic was modified for this test.
+
+- **Simulated Street Address:** 3227 Bishop Street, Unit 2, Cincinnati, Ohio, ZIP 45220, United States
+- **Simulated Coordinates:** `Latitude: 39.138269`, `Longitude: -84.514895` (verified via `adb shell dumpsys location`, `hAcc=1.0`, `mock`)
+- **Build Verified:** `dotnet build .\LocationTracker.csproj -f net11.0-android -p:EmbedAssembliesIntoApk=true` (`0 Warning(s)`, `0 Error(s)`)
+- **SQLite Storage Verified:** `files/locationtracker.db3` (`16K`) inside `com.companyname.locationtracker`
+
+| Step | Screenshot File | Observed Screen & Test Verification |
+| :-: | :--- | :--- |
+| 1 | `screenshots/cincinnati_01_zero_samples.png` | Google Maps rendered Burnet Woods / Bishop St / University of Cincinnati with blue current-location dot, `+`/`-` zoom controls, `Ready. Tap Start to track location.`, `39.13827, -84.51489 • ±1 m`, **`0 samples`**. |
+| 2 | `screenshots/cincinnati_02_one_sample_blue.png` | Tapped `Current`; saved 1 sample to SQLite (`Saved fix (39.13827, -84.51489)`, **`1 sample`**) and rendered a semi-transparent **Blue** low-density circle. |
+| 3 | `screenshots/cincinnati_03_five_samples_red_stopped.png` | Tapped `Start` (5s sampling) then `Stop`; displayed `Tracking stopped. 5 samples saved.`, **`5 samples`**, and updated the circle to **Red** high-density. |
+| 4 | `screenshots/cincinnati_04_restored_five_samples.png` | Force-stopped (`am force-stop`) and relaunched app; displayed `Restored 5 samples from local history.`, **`5 samples`**, and restored the **Red** heat map circle from SQLite. |
+
+---
+
+## 4. Capturing Genuine Application Screenshots (Physical Android Device)
 
 1. Connect your Android phone with **USB Debugging** enabled and run the app:
    ```powershell
@@ -62,7 +80,7 @@ dotnet test .\tests\LocationTracker.Tests\LocationTracker.Tests.csproj --verbosi
 
 ---
 
-## 4. Final Submission Checklist
+## 5. Final Submission Checklist
 
 - [x] Complete `.NET MAUI` (`net11.0-*`) source code and XAML in `LocationTracker/`
 - [x] `Platforms/Android/AndroidManifest.xml` configured with foreground permissions and `${MAPS_API_KEY}` placeholder
@@ -72,5 +90,5 @@ dotnet test .\tests\LocationTracker.Tests\LocationTracker.Tests.csproj --verbosi
 - [x] `README.md`, `TESTING.md`, and `PROJECT_REPORT_OUTLINE.md` prepared
 - [x] Add restricted Google Maps Android API key in `LocalSecrets.props`
 - [x] Deploy to physical Android device (`RZCY8277SME`), verify live Google Maps + heat map circles, and capture genuine screenshots
-- [ ] Initialize local Git repository and push to your chosen GitHub repository when ready
+- [x] Initialize local Git repository and push to GitHub (`https://github.com/prem14381/LocationTracker-MSCS533`)
 - [ ] Export Word report using `PROJECT_REPORT_OUTLINE.md`, screenshots, and GitHub URL
